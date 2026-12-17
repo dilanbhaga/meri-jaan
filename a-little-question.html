@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A little question 💡</title>
+<meta name="claude:search" content="A cute interactive love-note animation starring a capybara toy with a light inside. Tap through sweet messages and answer a gentle question. Pastel, cozy, romantic.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#ffe9f0;--bg2:#fff4e0;--ink:#5a3a3a;--card:#ffffffcc;--btn:#ff7aa2;--btn2:#ffd6e2;--cap:#b9814f;--cap2:#9c6a3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1620;--bg2:#1f1a2b;--ink:#ffe3ec;--card:#3a2433cc;--btn2:#5a3347}}
+:root[data-theme="dark"]{--bg1:#2a1620;--bg2:#1f1a2b;--ink:#ffe3ec;--card:#3a2433cc;--btn2:#5a3347}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:"Quicksand","Nunito",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:hidden;transition:background .8s}
+body.on{background:linear-gradient(160deg,#ffb3c6,#ff8fab)}
+@media (prefers-color-scheme:dark){body.on{background:linear-gradient(160deg,#5a1630,#3b0f26)}}
+#bubble{background:var(--card);border-radius:22px;padding:16px 20px;max-width:340px;min-height:76px;text-align:center;font-size:1.15rem;line-height:1.4;box-shadow:0 6px 20px #0001;position:relative;animation:pop .4s ease}
+#bubble:after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--card)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+svg{width:min(78vw,300px);height:auto;animation:bob 3s ease-in-out infinite;overflow:visible}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#glow{fill:#555;transition:fill .6s,filter .6s}
+body.on #glow{fill:#ff1f4b;filter:drop-shadow(0 0 14px #ff1f4b) drop-shadow(0 0 30px #ff4d6d);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.75}}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:52px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 24px;background:var(--btn);color:#fff;cursor:pointer;box-shadow:0 4px 0 #c94d75;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c94d75}
+button.soft{background:var(--btn2);color:var(--ink);box-shadow:0 4px 0 #0002}
+a.tell{font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;background:#fff;color:#d6336c;box-shadow:0 4px 0 #0002;display:inline-block}
+.heart{position:fixed;bottom:-30px;font-size:1.6rem;animation:rise 4s linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){svg,#glow{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bubble">…</div>
+<svg viewBox="0 0 300 220" aria-label="A cute capybara toy with a light in its belly">
+  <ellipse cx="150" cy="205" rx="95" ry="9" fill="#0002"/>
+  <ellipse cx="150" cy="140" rx="100" ry="68" fill="var(--cap)"/>
+  <ellipse cx="150" cy="150" rx="62" ry="50" fill="#d9a877"/>
+  <circle id="glow" cx="150" cy="150" r="26"/>
+  <circle cx="141" cy="141" r="6" fill="#fff" opacity=".55"/>
+  <ellipse cx="82" cy="190" rx="20" ry="14" fill="var(--cap2)"/>
+  <ellipse cx="218" cy="190" rx="20" ry="14" fill="var(--cap2)"/>
+  <ellipse cx="150" cy="70" rx="58" ry="46" fill="var(--cap)"/>
+  <ellipse cx="104" cy="34" rx="13" ry="11" fill="var(--cap2)"/>
+  <ellipse cx="196" cy="34" rx="13" ry="11" fill="var(--cap2)"/>
+  <ellipse cx="150" cy="86" rx="30" ry="21" fill="#d9a877"/>
+  <ellipse cx="150" cy="78" rx="11" ry="7" fill="#4a2c2c"/>
+  <ellipse class="blink" cx="124" cy="60" rx="6" ry="8" fill="#2b1b1b"/>
+  <ellipse class="blink" cx="176" cy="60" rx="6" ry="8" fill="#2b1b1b"/>
+  <circle cx="106" cy="76" r="9" fill="#ff9bb5" opacity=".6"/>
+  <circle cx="194" cy="76" r="9" fill="#ff9bb5" opacity=".6"/>
+  <path d="M138 94q12 10 24 0" stroke="#4a2c2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="btns" id="btns"></div>
+
+<script>
+const bubble=document.getElementById('bubble'),btns=document.getElementById('btns');
+const steps=[
+ "Hi my love 🌷",
+ "Finals are DONE. You did it. I'm so proud of you 🎓✨",
+ "You worked so hard, you deserve rest, snacks, and zero stress 🫶",
+ "Also… this capybara has something to ask you 🥺",
+ "Now that it's holiday… do you want to turn my red light on? 💡❤️"
+];
+let i=0;
+function hearts(n){for(let k=0;k<n;k++){const h=document.createElement('div');h.className='heart';h.textContent=['💖','💗','✨','💕'][k%4];h.style.left=Math.random()*95+'vw';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);}}
+function say(t){bubble.style.animation='none';bubble.offsetWidth;bubble.style.animation='';bubble.textContent=t;}
+function mk(label,cls,fn){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;btns.appendChild(b);}
+function mkText(msg){const a=document.createElement('a');a.className='tell';a.textContent='Tell him 💌';a.href='sms:?&body='+encodeURIComponent(msg);btns.appendChild(a);}
+function show(){
+ say(steps[i]);btns.innerHTML='';
+ if(i<steps.length-1){hearts(3);mk('Next 💌','',()=>{i++;show();});}
+ else{mk('Yes, turn it on 💡','',yes);mk('Not yet 🥺','soft',notyet);}
+}
+function yes(){document.body.classList.add('on');say("Yay!! 🥰 Light's on. Come find me, I'll be waiting with cuddles 😘");btns.innerHTML='';hearts(24);mkText("Yes 💡 The light's on, come find me 😘");mk('Again 🔁','soft',reset);}
+function notyet(){say("Totally okay, no pressure at all 🫶 Cuddles and snacks first, the light can wait ☁️");btns.innerHTML='';hearts(8);mkText("Not yet 🥺 but cuddles first? 🫶");mk('Ask me again 💡','soft',()=>{document.body.classList.remove('on');say("Okay okay… how about now? 🥹💡");btns.innerHTML='';mk('Yes, turn it on 💡','',yes);mk('Not yet 🥺','soft',notyet);});}
+function reset(){document.body.classList.remove('on');i=0;show();}
+show();
+</script>
+</body>
+</html>
