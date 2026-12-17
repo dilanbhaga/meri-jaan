@@ -992,7 +992,22 @@ const MEL = [
   [[79,0,3],[78,3,1]], [[78,0,2],[74,2,1],[76,3,1]], [[79,0,2],[76,2,2]], [[73,0,1],[76,1,1],[81,2,2]]
 ];
 const ARP_PAT = [0,2,3,5,4,3,2,1];
+let keepAlive = null;
+// iPhones mute Web Audio when the silent switch is on. Marking the page's audio as
+// "playback" (and holding a silent media element) makes it behave like a music app.
+function playbackMode(){
+  try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  try{
+    if(!keepAlive){
+      keepAlive = document.createElement('audio');
+      keepAlive.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      keepAlive.loop = true; keepAlive.setAttribute('playsinline',''); keepAlive.volume = 0.01;
+    }
+    const pr = keepAlive.play(); if(pr && pr.catch) pr.catch(()=>{});
+  }catch(e){}
+}
 function audioInit(){
+  playbackMode();
   if(actx) return;
   try{
     actx = new (window.AudioContext||window.webkitAudioContext)();
@@ -1263,6 +1278,7 @@ function startShow(){ resetShow(); state='show'; hud.classList.add('on'); docume
 async function runIntro(){
   audioInit();
   try{ if(actx) actx.resume().catch(()=>{}); }catch(e){}
+  playbackMode();
   $('begin').classList.add('gone');
   state = 'intro';
   const words = OPENING.split(' ');
